@@ -151,7 +151,7 @@ class Rest
         }
 
         $size  = is_string($post['thumb'] ?? null) ? $post['thumb'] : My::config()['thumb_size'];
-        $thumb = $mf->media_thumb[$size] ?? null;
+        $thumb = $mf->media_thumb[self::thumbFor($size, (int) $info[0], (int) $info[1], $mf->media_thumb)] ?? null;
 
         // Width and height of the image shown in the grid
         [$tw, $th] = [(int) $info[0], (int) $info[1]];
@@ -190,6 +190,44 @@ class Rest
             }
         } catch (Throwable) {
         }
+    }
+
+    /**
+     * Thumbnail size to show for a photo in the grid.
+     *
+     * The grid cells are landscape (3:2) and the image fills the cell width. A
+     * landscape photo is as wide as the chosen size, but a portrait photo's thumbnail
+     * is narrower (a 240 px "small" of a 4:5 photo is 192 px wide), so it would be
+     * blown up. For photos taller than the cell, use the smallest thumbnail that is
+     * at least as wide as the chosen size.
+     *
+     * @param   array<string, string>   $thumbs     Available thumbnails (size code => URL)
+     */
+    private static function thumbFor(string $size, int $width, int $height, array $thumbs): string
+    {
+        if ($width <= 0 || $height * 3 <= $width * 2) {
+            return $size;
+        }
+
+        $sizes = App::media()->getThumbSizes();
+        $want  = (int) ($sizes[$size][0] ?? 0);
+        if ($want <= 0) {
+            return $size;
+        }
+
+        $best = null;
+        foreach ($sizes as $code => $def) {
+            // Only proportional thumbnails (not the square crop) that exist for this photo
+            if (($def[1] ?? '') !== 'ratio' || !isset($thumbs[$code])) {
+                continue;
+            }
+            $longest = (int) $def[0];
+            if ((int) floor($longest * $width / $height) >= $want && ($best === null || $longest < $best[1])) {
+                $best = [(string) $code, $longest];
+            }
+        }
+
+        return $best[0] ?? $size;
     }
 
     /**

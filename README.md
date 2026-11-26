@@ -36,6 +36,7 @@ Other details:
 - **Resizing:** large photos are scaled down in the browser before upload (1600 px on the longest edge by default), so big camera files never hit the server's upload limit. Resized photos lose their camera and location data, and sideways phone photos are always turned the right way up.
 - **No overwriting:** if `name-01.jpg` already exists, numbering continues from the next free number.
 - **Interrupted uploads:** if one photo fails, the dialog says which one and why. Fix or remove it, then click again: photos already uploaded are not sent twice.
+- **Portrait photos:** the grid cells are landscape (3:2), so taller photos are cropped to fill them, centred on the point one third from the top, where faces usually are. Their thumbnail is taken one size up, so it is wide enough not to be blown up.
 - **Works with WebP images:** if the [WebP images](https://github.com/effisk/webpImages) plugin is installed, gallery photos get their WebP copies on upload and are served as WebP.
 - **Languages:** English and French.
 
@@ -93,6 +94,7 @@ The plugin uses Dotclear's usual locale files: `locales/<lang>/main.po`, with `m
 
 - **Utilisation :** choisissez ou déposez les photos, donnez un titre, un dossier, un nom de fichier et un texte ajouté à chaque texte alternatif (par exemple « dans Hamlet au Globe. Photo de Jeanne Dupont »). Décrivez chaque photo, mettez-les dans l'ordre, puis cliquez sur **Envoyer et insérer**.
 - **Résultat :** les photos sont redimensionnées dans le navigateur si besoin, envoyées dans le gestionnaire de médias (`nom-01.jpg`, `nom-02.jpg`…), et la galerie est insérée au curseur en HTML simple.
+- **Photos verticales :** dans la grille (cases au format 3:2), elles sont recadrées sur toute la largeur, centrées au tiers supérieur, là où sont d'habitude les visages, avec une vignette assez large pour ne pas être agrandie.
 - **Sur le blog :** une grille et une visionneuse, ajoutées seulement aux pages qui contiennent une galerie. Si votre thème a déjà les siennes, indiquez sa classe dans les réglages et désactivez celles du plugin.
 - **Prérequis :** Dotclear 2.36 ou plus, l'éditeur par défaut (legacy), en mode visuel ou source.
 - **Installation :** téléchargez `plugin-YAGB-x.y.z.zip` depuis les [releases](https://github.com/effisk/YAGB/releases), puis *Réglages système → Gestion des plugins → Installer ou mettre à jour manuellement*.

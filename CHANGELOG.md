@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 (2026-11-26)
+
+- Portrait photos fill the whole width of their grid cell, cropped at the top and bottom, and the visible part is centred on the point one third from the top (where faces usually are) instead of the middle. The gallery code gives each such photo its own `object-position`, so this also works with a theme's own grid CSS, as long as it crops with `object-fit: cover`.
+- Their thumbnail is the smallest one at least as wide as the chosen size (for "small", the 448 px "medium" instead of a 192 px wide "small"), so they are not blown up and blurred.
+- Only new galleries are concerned; galleries already in posts are unchanged.
+
 ## 1.0.3 (2026-11-19)
 
 - The grid and lightbox are added to the page head of any page that shows a single entry with a gallery, whatever URL handler the theme uses for it.
