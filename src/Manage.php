@@ -64,6 +64,7 @@ class Manage
                 $s->put('max_size', $max, $ws::NS_INT);
                 $s->put('quality', max(1, min(100, (int) $str('yagb_quality'))), $ws::NS_INT);
                 $s->put('front_assets', !empty($_POST['yagb_front_assets']), $ws::NS_BOOL);
+                $s->put('show_first', max(0, min(My::SHOW_FIRST_MAX, (int) $str('yagb_show_first'))), $ws::NS_INT);
 
                 App::blog()->triggerBlog();
                 App::backend()->notices()->addSuccessNotice(__('Settings have been successfully updated.'));
@@ -146,6 +147,9 @@ class Manage
             . '<p><label class="classic"><input type="checkbox" name="yagb_front_assets" value="1"' . ($c['front_assets'] ? ' checked' : '') . '> '
             . $e(__('Show galleries as a grid with a lightbox (CSS and script are added only to pages that contain a gallery)')) . '</label></p>'
             . '<p class="form-note">' . $e(__('Turn this off if your theme already styles galleries and opens photos in its own lightbox.')) . '</p>'
+            . '<p><label for="yagb_show_first">' . $e(__('Photos shown at first in each gallery (0 = all):')) . '</label> '
+            . '<input type="number" id="yagb_show_first" name="yagb_show_first" min="0" max="' . My::SHOW_FIRST_MAX . '" step="1" value="' . $c['show_first'] . '"></p>'
+            . '<p class="form-note">' . $e(__('Longer galleries show a "View more" button below them; each click shows that many more photos, until all are shown. The lightbox still goes through every photo. Without JavaScript, all photos are shown. This works whether or not the grid and lightbox above are on, and applies to galleries already in posts.')) . '</p>'
             . '</div>'
 
             . '<p class="form-buttons">' . $hidden

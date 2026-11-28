@@ -47,6 +47,7 @@ class Install
         $s->put('max_size', $d['max_size'], $ws::NS_INT, 'Longest edge before upload (0 = keep)', false, true);
         $s->put('quality', $d['quality'], $ws::NS_INT, 'JPEG quality when resizing', false, true);
         $s->put('front_assets', $d['front_assets'], $ws::NS_BOOL, 'Load the grid CSS and lightbox on the blog', false, true);
+        $s->put('show_first', $d['show_first'], $ws::NS_INT, 'Photos shown at first in each gallery (0 = all)', false, true);
 
         // Installing or updating the plugin changes the blog pages (grid and lightbox):
         // mark every blog as updated, so page caches (e.g. Static Cache) don't keep

@@ -38,7 +38,9 @@ class Frontend
             return false;
         }
 
-        if (!My::config()['front_assets']) {
+        // Nothing to add to the blog: no grid/lightbox and no "View more"
+        $c = My::config();
+        if (!$c['front_assets'] && $c['show_first'] === 0) {
             return true;
         }
 
@@ -168,7 +170,9 @@ class Frontend
 
     private static function style(string $class): string
     {
-        $css = (string) @file_get_contents(My::path() . '/css/gallery.css');
+        $c   = My::config();
+        $css = ($c['front_assets'] ? (string) @file_get_contents(My::path() . '/css/gallery.css') : '')
+            . ($c['show_first'] > 0 ? (string) @file_get_contents(My::path() . '/css/more.css') : '');
         $css = str_replace('GALLERY', $class, (string) preg_replace(['#/\*.*?\*/#s', '#\s*\n\s*#'], ['', ''], $css));
 
         return '<style id="yagb-css">' . $css . '</style>';
@@ -181,6 +185,9 @@ class Frontend
             . ' data-prev="' . Html::escapeHTML(__('Previous image')) . '"'
             . ' data-next="' . Html::escapeHTML(__('Next image')) . '"'
             . ' data-close="' . Html::escapeHTML(__('Close')) . '"'
-            . ' data-of="' . Html::escapeHTML(__('%1$s of %2$s')) . '"></script>';
+            . ' data-of="' . Html::escapeHTML(__('%1$s of %2$s')) . '"'
+            . ' data-lightbox="' . (My::config()['front_assets'] ? '1' : '0') . '"'
+            . ' data-show="' . My::config()['show_first'] . '"'
+            . ' data-more="' . Html::escapeHTML(__('View more')) . '"></script>';
     }
 }

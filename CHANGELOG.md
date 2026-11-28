@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 (2026-11-29)
+
+- New setting **Photos shown at first in each gallery** (Blog → Yet Another Gallery Builder, 0 = all, the default). Longer galleries show that many photos and a **View more** button below them; each click shows the same number again, until all are shown. The lightbox still goes through every photo, and without JavaScript all photos are shown.
+- It works whether or not the plugin's grid and lightbox are on (so also with a theme's own gallery styles), and applies to galleries already in posts.
+- The button has the class `yagb-more` for theme styling.
+
 ## 1.0.4 (2026-11-26)
 
 - Portrait photos fill the whole width of their grid cell, cropped at the top and bottom, and the visible part is centred on the point one third from the top (where faces usually are) instead of the middle. The gallery code gives each such photo its own `object-position`, so this also works with a theme's own grid CSS, as long as it crops with `object-fit: cover`.

@@ -36,6 +36,7 @@ Other details:
 - **Resizing:** large photos are scaled down in the browser before upload (1600 px on the longest edge by default), so big camera files never hit the server's upload limit. Resized photos lose their camera and location data, and sideways phone photos are always turned the right way up.
 - **No overwriting:** if `name-01.jpg` already exists, numbering continues from the next free number.
 - **Interrupted uploads:** if one photo fails, the dialog says which one and why. Fix or remove it, then click again: photos already uploaded are not sent twice.
+- **Long galleries:** optionally show only the first photos of each gallery (for example 8), with a **View more** button that shows 8 more on each click, until all are shown. Set it in the plugin settings; it also works with a theme's own gallery styles.
 - **Portrait photos:** the grid cells are landscape (3:2), so taller photos are cropped to fill them, centred on the point one third from the top, where faces usually are. Their thumbnail is taken one size up, so it is wide enough not to be blown up.
 - **Works with WebP images:** if the [WebP images](https://github.com/effisk/webpImages) plugin is installed, gallery photos get their WebP copies on upload and are served as WebP.
 - **Languages:** English and French.
@@ -66,6 +67,7 @@ Once installed, Dotclear's plugin manager offers new versions automatically (fro
 | Resize before upload | 1600 px | Longest edge. 0 keeps the original size. |
 | JPEG quality when resizing | 85 | |
 | Show galleries as a grid with a lightbox | on | Turn it off if your theme provides its own gallery styles and lightbox. |
+| Photos shown at first in each gallery | 0 (all) | Longer galleries get a **View more** button that shows this many more photos on each click. |
 
 ## Using your theme's styles instead
 
@@ -94,6 +96,7 @@ The plugin uses Dotclear's usual locale files: `locales/<lang>/main.po`, with `m
 
 - **Utilisation :** choisissez ou déposez les photos, donnez un titre, un dossier, un nom de fichier et un texte ajouté à chaque texte alternatif (par exemple « dans Hamlet au Globe. Photo de Jeanne Dupont »). Décrivez chaque photo, mettez-les dans l'ordre, puis cliquez sur **Envoyer et insérer**.
 - **Résultat :** les photos sont redimensionnées dans le navigateur si besoin, envoyées dans le gestionnaire de médias (`nom-01.jpg`, `nom-02.jpg`…), et la galerie est insérée au curseur en HTML simple.
+- **Longues galeries :** possibilité de n'afficher que les premières photos de chaque galerie (par exemple 8), avec un bouton **Voir plus** qui en affiche 8 de plus à chaque clic.
 - **Photos verticales :** dans la grille (cases au format 3:2), elles sont recadrées sur toute la largeur, centrées au tiers supérieur, là où sont d'habitude les visages, avec une vignette assez large pour ne pas être agrandie.
 - **Sur le blog :** une grille et une visionneuse, ajoutées seulement aux pages qui contiennent une galerie. Si votre thème a déjà les siennes, indiquez sa classe dans les réglages et désactivez celles du plugin.
 - **Prérequis :** Dotclear 2.36 ou plus, l'éditeur par défaut (legacy), en mode visuel ou source.

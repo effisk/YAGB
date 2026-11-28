@@ -29,9 +29,13 @@ class My extends MyPlugin
         'max_size'     => 1600,             // longest edge in px before upload, 0 = keep
         'quality'      => 85,               // JPEG quality when resizing (1-100)
         'front_assets' => true,             // load the plugin's grid CSS and lightbox on the blog
+        'show_first'   => 0,                // photos shown at first in each gallery, then "View more" (0 = all)
     ];
 
     public const HEADINGS = ['h2', 'h3', 'h4', 'h5', 'h6', ''];
+
+    /** Highest value for show_first. */
+    public const SHOW_FIRST_MAX = 500;
 
     /** Size of Dotclear's media_title column. */
     public const TITLE_MAX = 255;
@@ -39,7 +43,7 @@ class My extends MyPlugin
     /**
      * Settings with defaults applied and values checked.
      *
-     * @return array{css_class: string, heading: string, thumb_size: string, folder: string, max_size: int, quality: int, front_assets: bool}
+     * @return array{css_class: string, heading: string, thumb_size: string, folder: string, max_size: int, quality: int, front_assets: bool, show_first: int}
      */
     public static function config(): array
     {
@@ -70,6 +74,9 @@ class My extends MyPlugin
         }
         if ($s->settingExists('front_assets')) {
             $c['front_assets'] = (bool) $s->getBool('front_assets', false);
+        }
+        if ($s->settingExists('show_first')) {
+            $c['show_first'] = max(0, min(self::SHOW_FIRST_MAX, $s->getInt('show_first', false)));
         }
 
         return $c;

@@ -1,0 +1,5 @@
+/* Yet Another Gallery Builder: photos hidden until "View more" is clicked, and the button */
+ul.GALLERY > li.yagb-hidden { display: none !important; }
+.yagb-more { margin: -.5em 0 1.5em; text-align: center; }
+.yagb-more button { padding: .6em 1.6em; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.yagb-more button:hover, .yagb-more button:focus-visible { background: rgb(128 128 128 / .15); }
