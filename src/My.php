@@ -30,7 +30,43 @@ class My extends MyPlugin
         'quality'      => 85,               // JPEG quality when resizing (1-100)
         'front_assets' => true,             // load the plugin's grid CSS and lightbox on the blog
         'show_first'   => 0,                // photos shown at first in each gallery, then "View more" (0 = all)
+        'focus'        => true,             // crop tall photos around their upper third (classes yagb-focus-N)
     ];
+
+    /** Class prefix of the crop position of tall photos, followed by 0, 5… 35 (percent). */
+    public const FOCUS_CLASS = 'yagb-focus-';
+
+    /**
+     * Class that crops a photo taller than the 3:2 grid cell around the point one third
+     * from its top (where faces usually are), or '' for photos that fit the cell. The
+     * position is rounded to 5 %, so a few classes cover every photo.
+     */
+    public static function focusClass(int $width, int $height): string
+    {
+        if ($width <= 0 || $height <= 0) {
+            return '';
+        }
+        $r = $height / $width;
+        if ($r <= 2 / 3 + 0.01) {
+            return '';
+        }
+        $y = max(0, min(100, (($r / 3 - 1 / 3) / ($r - 2 / 3)) * 100));
+
+        return self::FOCUS_CLASS . (int) (round($y / 5) * 5);
+    }
+
+    /**
+     * CSS of the crop classes, for galleries with the given class.
+     */
+    public static function focusCss(string $class): string
+    {
+        $css = '';
+        for ($y = 0; $y <= 35; $y += 5) {
+            $css .= 'ul.' . $class . ' img.' . self::FOCUS_CLASS . $y . '{object-position:50% ' . $y . '%}';
+        }
+
+        return $css;
+    }
 
     public const HEADINGS = ['h2', 'h3', 'h4', 'h5', 'h6', ''];
 
@@ -43,7 +79,7 @@ class My extends MyPlugin
     /**
      * Settings with defaults applied and values checked.
      *
-     * @return array{css_class: string, heading: string, thumb_size: string, folder: string, max_size: int, quality: int, front_assets: bool, show_first: int}
+     * @return array{css_class: string, heading: string, thumb_size: string, folder: string, max_size: int, quality: int, front_assets: bool, show_first: int, focus: bool}
      */
     public static function config(): array
     {
@@ -77,6 +113,9 @@ class My extends MyPlugin
         }
         if ($s->settingExists('show_first')) {
             $c['show_first'] = max(0, min(self::SHOW_FIRST_MAX, $s->getInt('show_first', false)));
+        }
+        if ($s->settingExists('focus')) {
+            $c['focus'] = (bool) $s->getBool('focus', false);
         }
 
         return $c;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1 (2026-12-08)
+
+- Tall photos are now cropped with a class instead of an inline style: `yagb-focus-0` to `yagb-focus-35` (the vertical `object-position` in percent, rounded to 5). The plugin adds the matching CSS to pages with a gallery, even when its grid and lightbox are off, so posts keep no `style` attribute.
+- New setting **Crop tall photos around their upper third** (Blog → Yet Another Gallery Builder, on by default). Off: no class, tall photos are cropped around their middle.
+- Galleries made before 1.1 keep their inline styles and look the same.
+
 ## 1.0.5 (2026-11-29)
 
 - New setting **Photos shown at first in each gallery** (Blog → Yet Another Gallery Builder, 0 = all, the default). Longer galleries show that many photos and a **View more** button below them; each click shows the same number again, until all are shown. The lightbox still goes through every photo, and without JavaScript all photos are shown.

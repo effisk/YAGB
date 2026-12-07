@@ -65,6 +65,7 @@ class Manage
                 $s->put('quality', max(1, min(100, (int) $str('yagb_quality'))), $ws::NS_INT);
                 $s->put('front_assets', !empty($_POST['yagb_front_assets']), $ws::NS_BOOL);
                 $s->put('show_first', max(0, min(My::SHOW_FIRST_MAX, (int) $str('yagb_show_first'))), $ws::NS_INT);
+                $s->put('focus', !empty($_POST['yagb_focus']), $ws::NS_BOOL);
 
                 App::blog()->triggerBlog();
                 App::backend()->notices()->addSuccessNotice(__('Settings have been successfully updated.'));
@@ -150,6 +151,9 @@ class Manage
             . '<p><label for="yagb_show_first">' . $e(__('Photos shown at first in each gallery (0 = all):')) . '</label> '
             . '<input type="number" id="yagb_show_first" name="yagb_show_first" min="0" max="' . My::SHOW_FIRST_MAX . '" step="1" value="' . $c['show_first'] . '"></p>'
             . '<p class="form-note">' . $e(__('Longer galleries show a "View more" button below them; each click shows that many more photos, until all are shown. The lightbox still goes through every photo. Without JavaScript, all photos are shown. This works whether or not the grid and lightbox above are on, and applies to galleries already in posts.')) . '</p>'
+            . '<p><label class="classic"><input type="checkbox" name="yagb_focus" value="1"' . ($c['focus'] ? ' checked' : '') . '> '
+            . $e(__('Crop tall photos around their upper third, where faces usually are')) . '</label></p>'
+            . '<p class="form-note">' . $e(__('Grid thumbnails are 3:2, so a photo taller than that is cropped. With this option, new galleries give such photos a class (yagb-focus-0 to yagb-focus-35) that keeps their upper part in view; without it, they are cropped around their middle. No inline style is used. Turning it off also centres the photos of galleries already made with this option.')) . '</p>'
             . '</div>'
 
             . '<p class="form-buttons">' . $hidden

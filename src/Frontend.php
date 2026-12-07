@@ -40,7 +40,7 @@ class Frontend
 
         // Nothing to add to the blog: no grid/lightbox and no "View more"
         $c = My::config();
-        if (!$c['front_assets'] && $c['show_first'] === 0) {
+        if (!$c['front_assets'] && $c['show_first'] === 0 && !$c['focus']) {
             return true;
         }
 
@@ -173,7 +173,8 @@ class Frontend
         $c   = My::config();
         $css = ($c['front_assets'] ? (string) @file_get_contents(My::path() . '/css/gallery.css') : '')
             . ($c['show_first'] > 0 ? (string) @file_get_contents(My::path() . '/css/more.css') : '');
-        $css = str_replace('GALLERY', $class, (string) preg_replace(['#/\*.*?\*/#s', '#\s*\n\s*#'], ['', ''], $css));
+        $css = str_replace('GALLERY', $class, (string) preg_replace(['#/\*.*?\*/#s', '#\s*\n\s*#'], ['', ''], $css))
+            . ($c['focus'] ? My::focusCss($class) : '');
 
         return '<style id="yagb-css">' . $css . '</style>';
     }

@@ -56,6 +56,7 @@ class BackendBehaviors
                 'folder'     => $config['folder'],
                 'maxSize'    => $config['max_size'],
                 'quality'    => $config['quality'],
+                'focus'      => $config['focus'],
                 'maxUpload'  => (int) App::config()->maxUploadSize(),
                 'folders'    => $folders,
                 'icon'       => My::fileURL('/icon.svg'),

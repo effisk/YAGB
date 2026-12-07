@@ -37,7 +37,7 @@ Other details:
 - **No overwriting:** if `name-01.jpg` already exists, numbering continues from the next free number.
 - **Interrupted uploads:** if one photo fails, the dialog says which one and why. Fix or remove it, then click again: photos already uploaded are not sent twice.
 - **Long galleries:** optionally show only the first photos of each gallery (for example 8), with a **View more** button that shows 8 more on each click, until all are shown. Set it in the plugin settings; it also works with a theme's own gallery styles.
-- **Portrait photos:** the grid cells are landscape (3:2), so taller photos are cropped to fill them, centred on the point one third from the top, where faces usually are. Their thumbnail is taken one size up, so it is wide enough not to be blown up.
+- **Portrait photos:** the grid cells are landscape (3:2), so taller photos are cropped to fill them. With the *Crop tall photos around their upper third* setting (on by default), each gets a class, `yagb-focus-0` to `yagb-focus-35`, that centres the visible part on the point one third from the top, where faces usually are; without it they are cropped around their middle. No inline style is written in the post. Their thumbnail is taken one size up, so it is wide enough not to be blown up.
 - **Works with WebP images:** if the [WebP images](https://github.com/effisk/webpImages) plugin is installed, gallery photos get their WebP copies on upload and are served as WebP.
 - **Languages:** English and French.
 
@@ -68,6 +68,7 @@ Once installed, Dotclear's plugin manager offers new versions automatically (fro
 | JPEG quality when resizing | 85 | |
 | Show galleries as a grid with a lightbox | on | Turn it off if your theme provides its own gallery styles and lightbox. |
 | Photos shown at first in each gallery | 0 (all) | Longer galleries get a **View more** button that shows this many more photos on each click. |
+| Crop tall photos around their upper third | on | Adds a `yagb-focus-N` class to tall photos in new galleries (N = 0 to 35, the vertical `object-position` in percent, rounded to 5) and the matching CSS to pages with a gallery, even when the grid and lightbox are off. Off: no class, photos are cropped around their middle (also in galleries already made with the option). |
 
 ## Using your theme's styles instead
 
@@ -97,7 +98,7 @@ The plugin uses Dotclear's usual locale files: `locales/<lang>/main.po`, with `m
 - **Utilisation :** choisissez ou déposez les photos, donnez un titre, un dossier, un nom de fichier et un texte ajouté à chaque texte alternatif (par exemple « dans Hamlet au Globe. Photo de Jeanne Dupont »). Décrivez chaque photo, mettez-les dans l'ordre, puis cliquez sur **Envoyer et insérer**.
 - **Résultat :** les photos sont redimensionnées dans le navigateur si besoin, envoyées dans le gestionnaire de médias (`nom-01.jpg`, `nom-02.jpg`…), et la galerie est insérée au curseur en HTML simple.
 - **Longues galeries :** possibilité de n'afficher que les premières photos de chaque galerie (par exemple 8), avec un bouton **Voir plus** qui en affiche 8 de plus à chaque clic.
-- **Photos verticales :** dans la grille (cases au format 3:2), elles sont recadrées sur toute la largeur, centrées au tiers supérieur, là où sont d'habitude les visages, avec une vignette assez large pour ne pas être agrandie.
+- **Photos verticales :** dans la grille (cases au format 3:2), elles sont recadrées sur toute la largeur. Avec l'option *Recadrer les photos en hauteur sur leur tiers supérieur* (activée par défaut), une classe (`yagb-focus-0` à `yagb-focus-35`) les centre au tiers supérieur, là où sont d'habitude les visages ; sans elle, elles sont centrées sur leur milieu. Aucun style en ligne dans le billet. La vignette est assez large pour ne pas être agrandie.
 - **Sur le blog :** une grille et une visionneuse, ajoutées seulement aux pages qui contiennent une galerie. Si votre thème a déjà les siennes, indiquez sa classe dans les réglages et désactivez celles du plugin.
 - **Prérequis :** Dotclear 2.36 ou plus, l'éditeur par défaut (legacy), en mode visuel ou source.
 - **Installation :** téléchargez `plugin-YAGB-x.y.z.zip` depuis les [releases](https://github.com/effisk/YAGB/releases), puis *Réglages système → Gestion des plugins → Installer ou mettre à jour manuellement*.

@@ -208,3 +208,9 @@ msgstr "Les galeries plus longues ont un bouton « Voir plus » en dessous ; cha
 
 msgid "View more"
 msgstr "Voir plus"
+
+msgid "Crop tall photos around their upper third, where faces usually are"
+msgstr "Recadrer les photos en hauteur sur leur tiers supérieur, là où sont généralement les visages"
+
+msgid "Grid thumbnails are 3:2, so a photo taller than that is cropped. With this option, new galleries give such photos a class (yagb-focus-0 to yagb-focus-35) that keeps their upper part in view; without it, they are cropped around their middle. No inline style is used. Turning it off also centres the photos of galleries already made with this option."
+msgstr "Les vignettes de la grille sont au format 3:2 : une photo plus haute est donc recadrée. Avec cette option, les nouvelles galeries donnent à ces photos une classe (de yagb-focus-0 à yagb-focus-35) qui garde leur partie haute visible ; sans elle, elles sont recadrées sur leur milieu. Aucun style en ligne n'est utilisé. Désactiver l'option recentre aussi les photos des galeries déjà faites avec elle."

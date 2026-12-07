@@ -122,15 +122,17 @@
   /* Gallery HTML
   -------------------------------------------------------- */
   // Grid cells are 3:2 and the photo is cropped to fill them (object-fit: cover). For a
-  // photo taller than the cell, centre the visible part on the point one third from the
-  // top (where faces usually are) instead of the middle.
+  // photo taller than the cell, a class centres the visible part on the point one third
+  // from the top (where faces usually are) instead of the middle: yagb-focus-0 to -35,
+  // the object-position in percent rounded to 5 (the CSS comes with the blog's gallery
+  // assets). Same formula as My::focusClass() in PHP. Off in the settings: no class.
   const CELL = 2 / 3;
-  const focusStyle = (width, height) => {
-    if (!width || !height) return '';
+  const focusClass = (width, height) => {
+    if (!cfg.focus || !width || !height) return '';
     const r = height / width;
     if (r <= CELL + 0.01) return '';
-    const y = Math.round(Math.min(100, Math.max(0, ((r / 3 - CELL / 2) / (r - CELL)) * 100)));
-    return ` style="object-position: 50% ${y}%"`;
+    const y = Math.min(100, Math.max(0, ((r / 3 - CELL / 2) / (r - CELL)) * 100));
+    return ` class="yagb-focus-${Math.round(y / 5) * 5}"`;
   };
 
   const buildHTML = (heading, photos) => {
@@ -139,7 +141,7 @@
     lines.push(`<ul class="${escapeHTML(cfg.cssClass)}">`);
     for (const p of photos) {
       const size = p.width && p.height ? ` width="${p.width}" height="${p.height}"` : '';
-      const focus = focusStyle(p.width, p.height);
+      const focus = focusClass(p.width, p.height);
       lines.push(
         `<li><a href="${escapeHTML(p.url)}"><img src="${escapeHTML(p.thumb)}" alt="${escapeHTML(p.alt)}"${size}${focus} loading="lazy"></a></li>`,
       );
